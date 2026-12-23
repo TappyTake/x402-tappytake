@@ -27,10 +27,10 @@ Use TappyTake's x402 v2 endpoint to generate finished 5, 15 or 30-second MP4 vid
 }
 ```
 
-- `duration`: `5`, `15` or `30` seconds. **Always send it: the default is `30`, the most expensive.**
+- `duration`: `5`, `15` or `30` seconds. Default `5`, the cheapest.
 - `resolution`: `"720p"` (default) or `"1080p"`
 - `ratio`: `"16:9"` (default), `"9:16"`, `"1:1"`, `"4:3"`, `"3:4"`, `"21:9"`
-- Unknown fields are rejected with `422`, before any payment.
+- A quote with an `error` field means the body is wrong and the price is for the default 5s video: fix the body, don't pay. Paying anyway is refused with `422` and not charged.
 
 Prices in USDC (720p / 1080p): 5 s 0.49 / 0.79, 15 s 0.99 / 1.49, 30 s 2.49 / 5.99. The `402` quote is authoritative.
 
